@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 from test_packaging import _private_patterns, _violations
 
@@ -57,7 +58,31 @@ def test_pages_and_citation_follow_the_headline_data():
     citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
     assert build.replace(" ", "&nbsp;") in page and build in readme
     title = data["paper"]["title"]
-    assert title in page and title in readme and title in citation
+    assert title in page and title in readme and title in (ROOT / "paper/README.md").read_text(encoding="utf-8")
+    # GitHub should cite the archived paper, while the overview uses the SDK manuscript.
+    metadata = yaml.safe_load(citation)
+    paper = metadata["preferred-citation"]
+    archived = json.loads((ROOT / "paper/zenodo-v2.json").read_text(encoding="utf-8"))
+    assert all(paper[k] == archived[k] for k in ("title", "doi", "version"))
+    assert archived["table"] == 7 and archived["six_setting_mean"] == 72.26
+    assert all(str(archived["six_setting_mean"]) in text for text in (page, readme))
+    assert "doi" not in metadata
+    assert paper["doi"] == "10.5281/zenodo.25513706" and paper["version"] == "2"
+    assert paper["title"] == "Read the Order, Don't Extract It: Deriving Agent Memory Structure from the Bytes"
+    bib = (ROOT / "docs/muster.bib").read_text(encoding="utf-8").strip()
+    assert paper["title"] in bib and paper["doi"] in bib
+    assert f'<pre id="bib">{bib}</pre>' in page
+    assert f"```bibtex\n{bib}\n```" in readme
+    for key in ("all", "sdk"):
+        extra = (ROOT / f"docs/muster-{key}.bib").read_text(encoding="utf-8").strip()
+        assert f'<pre id="bib-{key}">{extra}</pre>' in page
+        assert f"```bibtex\n{extra}\n```" in readme
+        if key == "all":
+            assert "doi       = {10.5281/zenodo.25510631}" in extra
+            assert all(f"10.5281/zenodo.{n}" in extra for n in ("25510632", "25513706"))
+        else:
+            assert "Top-Ranked" in extra and "zenodo." not in extra
+            assert "MUSTER_auto_20261111.pdf" in extra
     assert "withheld" not in page and "withheld" not in readme
     assert "when the paper is public" not in page and "when the paper is public" not in readme
 
@@ -107,6 +132,6 @@ def test_headline_cells_equal_the_paper():
 @pytest.mark.skipif(not os.environ.get("MUSTER_PAPER_TEX"), reason="MUSTER_PAPER_TEX names the paper's tex source")
 def test_every_readme_number_is_in_the_paper_or_a_named_source():
     result = _run(ROOT / "scripts" / "check_readme_numbers.py", ROOT / "README.md", os.environ["MUSTER_PAPER_TEX"],
-                  ROOT / "docs" / "data" / "headline.json", ROOT / "gate" / "stage0d_render.md",
+                  ROOT / "docs" / "data" / "headline.json", ROOT / "gate" / "stage0d_render.md", ROOT / "paper" / "zenodo-v2.json",
                   ROOT / "docs" / "data" / "native_mab_0_1_2.json")
     assert result.returncode == 0, result.stdout + result.stderr

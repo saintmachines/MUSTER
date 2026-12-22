@@ -1,6 +1,17 @@
-# MUSTER paper
+# MUSTER papers
 
-[Read the updated draft (PDF)](MUSTER_auto_20261111.pdf) · [Project page](https://saintmachines.github.io/MUSTER/) · [Code](https://github.com/saintmachines/MUSTER)
+Archived preprints · [v1](https://doi.org/10.5281/zenodo.25510632) · [v2](https://doi.org/10.5281/zenodo.25513706) · [All versions](https://doi.org/10.5281/zenodo.25510631)
+
+## Read the Order, Don't Extract It: Deriving Agent Memory Structure from the Bytes
+
+Woosang Lim · Zenodo · 2026
+
+- [Version 2, 44 pages](https://doi.org/10.5281/zenodo.25513706) · [PDF](https://zenodo.org/records/25513706/files/MUSTER_ICLR_revision.pdf) · [BibTeX](../docs/muster.bib)
+- [Version 1, 21 pages](https://doi.org/10.5281/zenodo.25510632)
+
+## SDK manuscripts
+
+[Read the 36-page SDK draft (PDF)](MUSTER_auto_20261111.pdf) · [Project page](https://saintmachines.github.io/MUSTER/) · [Code](https://github.com/saintmachines/MUSTER)
 
 **MUSTER: Top-Ranked, Self-Configuring Agent Memory That Knows a Log from a Novel and Retrieves Each by Its Structure**
 

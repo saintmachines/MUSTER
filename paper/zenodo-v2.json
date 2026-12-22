@@ -1,0 +1,10 @@
+{
+  "title": "Read the Order, Don't Extract It: Deriving Agent Memory Structure from the Bytes",
+  "doi": "10.5281/zenodo.25513706",
+  "version": "2",
+  "url": "https://zenodo.org/api/records/25513706/files/MUSTER_ICLR_revision.pdf/content",
+  "sha256": "a131aa52f8fa8358dff62fcf4585df30ef0b8b339717964d5ff4e20c73f905f5",
+  "table": 7,
+  "system": "MUSTER",
+  "six_setting_mean": 72.26
+}
