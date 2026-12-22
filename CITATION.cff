@@ -10,11 +10,18 @@ authors:
   - family-names: "Lim"
     given-names: "Woosang"
     affiliation: "SAINT Machines and KAIST"
+    orcid: "https://orcid.org/0000-0002-6615-5801"
 preferred-citation:
   type: article
-  title: "MUSTER: Top-Ranked, Self-Configuring Agent Memory That Knows a Log from a Novel and Retrieves Each by Its Structure"
+  title: "Read the Order, Don't Extract It: Deriving Agent Memory Structure from the Bytes"
   authors:
     - family-names: "Lim"
       given-names: "Woosang"
       affiliation: "SAINT Machines and KAIST"
+      orcid: "https://orcid.org/0000-0002-6615-5801"
   year: 2026
+  version: "2"
+  publisher:
+    name: "Zenodo"
+  doi: "10.5281/zenodo.25513706"
+  url: "https://doi.org/10.5281/zenodo.25513706"

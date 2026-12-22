@@ -10,14 +10,16 @@
 
 <p align="center">
   <a href="https://saintmachines.github.io/MUSTER/"><b>Project page</b></a> ·
-  <a href="https://github.com/saintmachines/MUSTER/blob/main/paper/MUSTER_auto_20261111.pdf"><b>Paper (PDF)</b></a> ·
+  <a href="https://zenodo.org/records/25513706/files/MUSTER_ICLR_revision.pdf"><b>Preprint (PDF, 44 pages)</b></a> ·
   <a href="https://pypi.org/project/muster-memory/"><b>PyPI</b></a> ·
   <a href="https://saintmachines.github.io/MUSTER/try/"><b>Inspect a store in your browser</b></a> ·
   <a href="https://huggingface.co/datasets/saintmachines/MUSTER-eval"><b>Evaluation data</b></a> ·
+  <a href="https://doi.org/10.5281/zenodo.25513706"><b>Version 2 DOI</b></a> ·
   <a href="#cite"><b>Cite</b></a>
 </p>
 
 <p align="center">
+  <a href="https://doi.org/10.5281/zenodo.25510631"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25510631.svg" alt="Zenodo DOI for all versions of the paper"></a>
   <a href="https://pypi.org/project/muster-memory/"><img src="https://img.shields.io/pypi/v/muster-memory?color=4495ea" alt="PyPI version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-green" alt="Apache-2.0"></a>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="Python 3.10+"></a>
@@ -476,21 +478,63 @@ the store once with bge-m3; a CPU-only configuration is part of the reproduction
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/h2_08_dark.svg"><img src="docs/assets/readme/h2_08_light.svg" alt="" height="18"></picture>Cite
 
+Cite the [44-page preprint on Zenodo](https://doi.org/10.5281/zenodo.25513706) for the MUSTER method. [Download BibTeX](docs/muster.bib).
+
 ```bibtex
-@misc{muster2026,
-  title  = {MUSTER: Top-Ranked, Self-Configuring Agent Memory That Knows a Log from a Novel and Retrieves Each by Its Structure},
-  author = {Woosang Lim},
-  year   = {2026}
+@misc{lim2026readorder,
+  author    = {Lim, Woosang},
+  title     = {Read the Order, Don't Extract It: Deriving Agent Memory Structure from the Bytes},
+  year      = {2026},
+  publisher = {Zenodo},
+  note      = {Preprint, Version 2},
+  doi       = {10.5281/zenodo.25513706},
+  url       = {https://doi.org/10.5281/zenodo.25513706}
 }
 ```
+
+<details>
+<summary>All Zenodo versions</summary>
+
+```bibtex
+@misc{lim2026readorderAll,
+  author    = {Lim, Woosang},
+  title     = {Read the Order, Don't Extract It: Deriving Agent Memory Structure from the Bytes},
+  year      = {2026},
+  publisher = {Zenodo},
+  note      = {Preprint. Version 1 (2026-10-03, 21 pages), DOI 10.5281/zenodo.25510632. Version 2 (2026-11-18, 44 pages), DOI 10.5281/zenodo.25513706},
+  doi       = {10.5281/zenodo.25510631},
+  url       = {https://doi.org/10.5281/zenodo.25510631}
+}
+```
+
+[Download BibTeX](docs/muster-all.bib)
+
+</details>
+
+<details>
+<summary>Top-Ranked · 36-page SDK preprint</summary>
+
+```bibtex
+@misc{lim2026mustersdk,
+  author = {Lim, Woosang},
+  title  = {{MUSTER}: Top-Ranked, Self-Configuring Agent Memory That Knows a Log from a Novel and Retrieves Each by Its Structure},
+  year   = {2026},
+  note   = {Preprint, 36 pages, SDK 0.1.3},
+  url    = {https://github.com/saintmachines/MUSTER/blob/7eecca3f08ecdf79d9dbccaf0cb1ac9b45eb9395/paper/MUSTER_auto_20261111.pdf}
+}
+```
+
+[Download BibTeX](docs/muster-sdk.bib)
+
+</details>
 
 GitHub's *Cite this repository* button reads [CITATION.cff](CITATION.cff).
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/h2_09_dark.svg"><img src="docs/assets/readme/h2_09_light.svg" alt="" height="18"></picture>Paper, status, license
 
-The paper is *MUSTER: Top-Ranked, Self-Configuring Agent Memory That Knows a Log from a Novel and Retrieves Each by Its Structure*; the PDF is in
-[`paper/MUSTER_auto_20261111.pdf`](https://github.com/saintmachines/MUSTER/blob/main/paper/MUSTER_auto_20261111.pdf). The [paper archive](https://github.com/saintmachines/MUSTER/blob/main/paper/README.md) retains the submitted manuscript and earlier drafts. This is a research release. What was checked, and the evidence for each line,
-is in [STATUS.md](STATUS.md).
+The [36-page SDK draft](https://github.com/saintmachines/MUSTER/blob/main/paper/MUSTER_auto_20261111.pdf), *MUSTER: Top-Ranked, Self-Configuring Agent Memory That Knows a Log from a Novel and Retrieves Each by Its Structure*, documents the library experiments. The six-setting overview on this page follows the SDK draft (71.45). The [44-page preprint](https://doi.org/10.5281/zenodo.25513706) reports 72.26 in Table 7. Cite the version that supplied the result.
+
+[Original submission, 21 pages](https://doi.org/10.5281/zenodo.25510632) · [All Zenodo versions](https://doi.org/10.5281/zenodo.25510631) · [SDK drafts](paper/README.md) · [Verification notes](STATUS.md)
 
 The library is Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Benchmark content keeps its own license.
 The evaluation releases include BEAM content under CC BY-SA 4.0 and LoCoMo and LoCoMo-Refined content under
